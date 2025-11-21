@@ -3,6 +3,7 @@ import { heroVideos } from '../data/videos';
 
 const Hero = () => {
   const [videoSrc, setVideoSrc] = useState('');
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useEffect(() => {
     const randomVideo = heroVideos[Math.floor(Math.random() * heroVideos.length)];
@@ -11,6 +12,11 @@ const Hero = () => {
 
   return (
     <div className="hero-container">
+      {!isVideoLoaded && (
+        <div className="hero-loader">
+          <div className="spinner"></div>
+        </div>
+      )}
       {videoSrc && (
         <>
           {/* Background Layer: Blurred (Desktop only via CSS) */}
@@ -19,7 +25,8 @@ const Hero = () => {
             loop
             muted
             playsInline
-            className="hero-bg-video"
+            className={`hero-bg-video ${isVideoLoaded ? 'loaded' : ''}`}
+            onLoadedData={() => setIsVideoLoaded(true)}
           >
             <source src={videoSrc} type="video/mp4" />
             <source src={videoSrc} type="video/quicktime" />
@@ -32,7 +39,8 @@ const Hero = () => {
               loop
               muted
               playsInline
-              className="hero-fg-video"
+              className={`hero-fg-video ${isVideoLoaded ? 'loaded' : ''}`}
+              onLoadedData={() => setIsVideoLoaded(true)}
             >
               <source src={videoSrc} type="video/mp4" />
               <source src={videoSrc} type="video/quicktime" />
