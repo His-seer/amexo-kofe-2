@@ -9,6 +9,8 @@ const Gallery = () => {
     const videoRefs = useRef([]);
     const autoPlayRef = useRef(null);
 
+    const [loadedVideos, setLoadedVideos] = useState({});
+
     useEffect(() => {
         // Shuffle and use all videos
         const shuffled = [...galleryVideos].sort(() => 0.5 - Math.random());
@@ -29,6 +31,10 @@ const Gallery = () => {
             }
         };
     }, [isAutoPlaying, items.length]);
+
+    const handleVideoLoad = (index) => {
+        setLoadedVideos(prev => ({ ...prev, [index]: true }));
+    };
 
     const goToNext = () => {
         setCurrentIndex((prev) => (prev + 1) % items.length);
@@ -79,6 +85,11 @@ const Gallery = () => {
                                 onClick={() => setSelectedVideo(item.src)}
                             >
                                 <div className="carousel-slide-inner">
+                                    {!loadedVideos[index] && (
+                                        <div className="hero-loader" style={{ borderRadius: '1rem' }}>
+                                            <div className="spinner" style={{ width: '30px', height: '30px', borderWidth: '2px' }}></div>
+                                        </div>
+                                    )}
                                     <video
                                         ref={(el) => (videoRefs.current[index] = el)}
                                         muted
@@ -86,7 +97,8 @@ const Gallery = () => {
                                         playsInline
                                         preload="metadata"
                                         autoPlay={index === currentIndex}
-                                        className="carousel-video"
+                                        className={`carousel-video ${loadedVideos[index] ? 'loaded' : ''}`}
+                                        onLoadedData={() => handleVideoLoad(index)}
                                     >
                                         <source src={item.src} type="video/mp4" />
                                         <source src={item.src} type="video/quicktime" />

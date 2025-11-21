@@ -737,3 +737,13 @@ p {
 .hero-fg-video.loaded {
   opacity: 1;
 }
+
+/* Carousel Video Fade In */
+.carousel-video {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-video.loaded {
+  opacity: 1;
+}
